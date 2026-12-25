@@ -10,14 +10,14 @@ assignees: ""
 
 <!-- A clear and concise description of what the bug is. -->
 
-## 🌿 Branch Info (Gitflow)
+## 🌿 Branch Info
 
 | Field | Value |
 |---|---|
-| **Affected branch** | `main` / `develop` / `release/x.x` / `hotfix/x.x` |
-| **Fix target branch** | `hotfix/` (if `main`) or `bugfix/` (if `develop`) |
+| **Affected branch** | `main` |
+| **Fix branch name** | `bugfix/<short-description>` |
 
-> **Gitflow note:** If this bug exists on `main`, a `hotfix/` branch should be cut from `main` and merged back into both `main` and `develop` once resolved. If it's only on `develop`, use a `bugfix/` branch off `develop`.
+> **Branch note:** Fixes branch off `main` using the `bugfix/` prefix and are merged back into `main` via a pull request.
 
 ## 🔁 Steps to Reproduce
 
@@ -49,8 +49,7 @@ assignees: ""
 ## ✔️ Definition of Done
 
 - [ ] Bug is reproducible and root cause identified
-- [ ] Fix implemented on appropriate branch (`hotfix/` or `bugfix/`)
+- [ ] Fix branch `bugfix/<name>` created from `main`
 - [ ] Unit / regression test added to prevent recurrence
-- [ ] PR opened targeting correct base branch
-- [ ] `hotfix/` merged back into **both** `main` and `develop` (if applicable)
-- [ ] Version bumped and `CHANGELOG.md` updated (for hotfixes)
+- [ ] PR opened targeting `main`
+- [ ] Version bumped and `CHANGELOG.md` updated (if applicable)
