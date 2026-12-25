@@ -1,0 +1,6 @@
+base=main
+auto_merge=medium
+ci=none
+merge_method=squash
+concurrency=1
+max_rounds=3
