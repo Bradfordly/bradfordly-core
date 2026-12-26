@@ -60,7 +60,7 @@ node --test tests/bindings.test.mjs
 
 GitHub Actions runs three jobs on every pull request against `main` and every push to `main`:
 
-- `checks` runs `.factory/checks.sh`: formatting, Clippy, the tests and the WebAssembly release build.
+- `checks` runs `.factory/checks.sh`: formatting, Clippy, the Rust tests and the WebAssembly release build.
 - `audit` scans `Cargo.lock` against the [RustSec](https://rustsec.org) database and fails on a known vulnerability.
 - `bindings` installs the `wasm-bindgen` CLI, builds the JavaScript bindings and runs their tests.
 
