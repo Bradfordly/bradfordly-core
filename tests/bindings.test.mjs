@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -62,4 +62,23 @@ test("the build stops before cargo when wasm-bindgen is the wrong version", asyn
   assert.match(stderr, /cargo install wasm-bindgen-cli --version 0\.2\.131 --locked/);
   assert.doesNotMatch(stdout, /cargo was run/);
   assert.deepEqual(files, ["Cargo.lock"]);
+});
+
+test("the build works when CARGO_TARGET_DIR points somewhere else", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "bindings-"));
+  t.after(() => rm(dir, { recursive: true }));
+  const cwd = join(dir, "repo");
+  for (const path of ["Cargo.toml", "Cargo.lock", "src"]) {
+    await cp(new URL(path, root), join(cwd, path), { recursive: true });
+  }
+
+  const script = fileURLToPath(new URL("scripts/build-bindings.sh", root));
+  const { status, stderr } = spawnSync("/bin/bash", [script], {
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, CARGO_TARGET_DIR: join(dir, "elsewhere") },
+  });
+
+  assert.equal(status, 0, stderr);
+  assert.ok((await readdir(join(cwd, "pkg"))).includes("bradfordly_core_bg.wasm"));
 });

@@ -17,5 +17,6 @@ found=$(wasm-bindgen --version)
 found=${found#wasm-bindgen }
 [ "$found" = "$needed" ] || fail "wasm-bindgen is $found, but Cargo.lock needs $needed"
 
-cargo build --release --target wasm32-unknown-unknown --locked
+# --target-dir overrides CARGO_TARGET_DIR and cargo config, so the path below is always this build's.
+cargo build --release --target wasm32-unknown-unknown --locked --target-dir target
 wasm-bindgen --target web --out-dir pkg target/wasm32-unknown-unknown/release/bradfordly_core.wasm
