@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  # The Rust version both jobs install and use, instead of the runner image's default.
+  # The Rust version every job installs and uses, instead of the runner image's default.
   RUSTUP_TOOLCHAIN: 1.101.0
 
 jobs:
@@ -39,3 +39,19 @@ jobs:
         run: cargo install cargo-audit --version 0.23.0 --locked
       - name: Scan Cargo.lock for known vulnerabilities
         run: cargo audit
+
+  bindings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+      - name: Install wasm-bindgen
+        run: cargo install wasm-bindgen-cli --version 0.2.131 --locked
+      - name: Build the bindings
+        run: bash scripts/build-bindings.sh
+      - name: Test the bindings
+        run: node --test tests/bindings.test.mjs
