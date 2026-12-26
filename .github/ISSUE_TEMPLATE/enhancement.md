@@ -10,14 +10,14 @@ assignees: ""
 
 <!-- A clear and concise description of the feature or improvement you're proposing. -->
 
-## 🌿 Branch Info (Gitflow)
+## 🌿 Branch Info
 
 | Field | Value |
 |---|---|
-| **Base branch** | `develop` |
+| **Base branch** | `main` |
 | **Feature branch name** | `feature/<short-description>` |
 
-> **Gitflow note:** All new features branch off `develop` using the `feature/` prefix and are merged back into `develop` via a pull request. Features never branch off or merge directly into `main`.
+> **Branch note:** New features branch off `main` using the `feature/` prefix and are merged back into `main` via a pull request.
 
 ## 🎯 Motivation & Problem Statement
 
@@ -49,10 +49,10 @@ assignees: ""
 
 ## ✔️ Definition of Done
 
-- [ ] Feature branch `feature/<name>` created from `develop`
+- [ ] Feature branch `feature/<name>` created from `main`
 - [ ] Implementation complete and meets all acceptance criteria
 - [ ] Unit and/or integration tests written and passing
 - [ ] Documentation updated (README, inline docs, etc.)
-- [ ] PR opened targeting `develop`
+- [ ] PR opened targeting `main`
 - [ ] Code reviewed and approved
 - [ ] `CHANGELOG.md` updated under `[Unreleased]`

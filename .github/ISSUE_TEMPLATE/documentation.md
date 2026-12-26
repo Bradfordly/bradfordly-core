@@ -10,14 +10,14 @@ assignees: ""
 
 <!-- A clear description of what is missing, wrong, or unclear in the documentation. -->
 
-## 🌿 Branch Info (Gitflow)
+## 🌿 Branch Info
 
 | Field | Value |
 |---|---|
-| **Base branch** | `develop` |
+| **Base branch** | `main` |
 | **Docs branch name** | `docs/<short-description>` |
 
-> **Gitflow note:** Documentation changes that don't touch production code should branch from `develop` using a `docs/` prefix. If the docs fix accompanies a hotfix on `main`, it may be included in the `hotfix/` branch instead.
+> **Branch note:** Documentation changes branch off `main` using the `docs/` prefix and are merged back into `main` via a pull request.
 
 ## 📍 Location of Issue
 
@@ -61,9 +61,9 @@ assignees: ""
 
 ## ✔️ Definition of Done
 
-- [ ] Docs branch `docs/<name>` created from `develop`
+- [ ] Docs branch `docs/<name>` created from `main`
 - [ ] Content updated and verified for accuracy
 - [ ] All links checked and working
 - [ ] Spelling and grammar reviewed
-- [ ] PR opened targeting `develop`
+- [ ] PR opened targeting `main`
 - [ ] Reviewed and approved by at least one maintainer
